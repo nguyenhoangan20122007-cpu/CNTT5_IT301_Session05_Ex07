@@ -10,6 +10,8 @@ j = 1. Dịch "C" từ vị trí 2 về vị trí 1. _data = ["B", "C", "C"], _s
 
 Sau vòng dịch, hàm trả "A" nhưng quên giảm _size từ 3 xuống 2 và quên đặt _data[2] về None. Trạng thái đúng phải là _data = ["B", "C", None], _size = 2.
 
+Bản sửa lưu vị trí cuối hiện tại, dịch từng món sang trái, đặt ô cuối về None rồi giảm _size. Khi lấy món cuối, vòng dịch chạy 0 lần và hàm vẫn xóa ô cuối.
+
 Mục 2 – Vì sao pop() trả "Chè" mà giỏ vẫn còn "Chè"
 
 Với giỏ năm món, index mặc định −1 được đổi thành 4. Hàm lưu đúng "Chè" ở vị trí 4. Vì món đó đứng cuối, vòng dịch không chạy. Mã cũ giữ nguyên _size = 5 và ô cuối vẫn chứa "Chè". Phương thức items() tiếp tục đọc cả năm ô nên vẫn hiển thị món này.

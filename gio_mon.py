@@ -24,18 +24,19 @@ class Basket:
     def pop(self, index=-1):
         index = self._normalize_index(index)
         value = self._data[index]
-        for j in range(index, self._size - 1):
-            self._data[j] = self._data[j + 1]
+        last_index = self._size - 1
+        for position in range(index, last_index):
+            self._data[position] = self._data[position + 1]
             self.moves += 1
+        self._data[last_index] = None
         self._size -= 1
-        self._data[self._size] = None
         return value
 
     def remove(self, value):
-        for j in range(self._size):
+        for index in range(self._size):
             self.checks += 1
-            if self._data[j] == value:
-                self.pop(j)
+            if self._data[index] == value:
+                self.pop(index)
                 return
         raise ValueError("không tìm thấy món")
 
