@@ -10,7 +10,7 @@ j = 1. Dịch "C" từ vị trí 2 về vị trí 1. _data = ["B", "C", "C"], _s
 
 Sau vòng dịch, hàm trả "A" nhưng quên giảm _size từ 3 xuống 2 và quên đặt _data[2] về None. Trạng thái đúng phải là _data = ["B", "C", None], _size = 2.
 
-Bản sửa lưu vị trí cuối hiện tại, dịch từng món sang trái, đặt ô cuối về None rồi giảm _size. Khi lấy món cuối, vòng dịch chạy 0 lần và hàm vẫn xóa ô cuối.
+Bản sửa lưu chỉ số cuối trước khi xóa, dịch từng món sang trái, đặt ô cuối về None rồi giảm _size. Số lần dịch bằng chỉ số cuối trừ chỉ số món bị xóa. Khi lấy món cuối, hai chỉ số bằng nhau nên moves tăng 0 dù ô cuối vẫn được xóa.
 
 Mục 2 – Vì sao pop() trả "Chè" mà giỏ vẫn còn "Chè"
 
@@ -63,3 +63,5 @@ Giỏ rỗng, gọi pop() | Báo IndexError với thông báo Chỉ số ngoài 
 Giỏ ["Trà đá", "Trà đá", "Chè"], gọi remove("Trà đá") | Còn ["Trà đá", "Chè"], checks = 1, moves = 2 | Khớp.
 
 Giỏ ["Phở bò", "Chè"], gọi remove("Cơm tấm") | Báo ValueError với thông báo không tìm thấy món, giỏ giữ nguyên, checks = 2, moves = 0 | Khớp.
+
+Trong kịch bản mẫu, pop() món cuối dịch 0 tham chiếu. pop(0) món đầu sau đó dịch 3 tham chiếu. remove("Trà đá") khớp ở lượt so sánh đầu và dịch thêm 2 tham chiếu. Lần remove("Cơm tấm") so sánh 2 món còn lại rồi báo lỗi. Kết thúc kịch bản, moves = 5 và checks = 3.

@@ -27,9 +27,9 @@ class Basket:
         last_index = self._size - 1
         for position in range(index, last_index):
             self._data[position] = self._data[position + 1]
-            self.moves += 1
         self._data[last_index] = None
         self._size -= 1
+        self.moves += last_index - index
         return value
 
     def remove(self, value):
